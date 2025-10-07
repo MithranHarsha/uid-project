@@ -1,0 +1,30 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.logo-container {
+  width: 100%;              /* full width */
+  margin: 40px auto;
+  padding: 0 40px;           /* some spacing from edges */
+}
+
+.logo-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); /* 6 logos per row */
+  gap: 40px 20px;           /* row-gap column-gap */
+  align-items: center;
+  justify-items: center;
+}
+
+.logo-grid img {
+  max-height: 120px; /* this determines the size of the logo*/
+  max-width: 100%;  /* width occupied the by rows */
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.logo-grid img:hover {
+  transform: scale(1.1);
+}

@@ -1,0 +1,92 @@
+/* --- CSS RESET & FONT IMPORT --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    background-color: #ffffff;
+    color: #333;
+    overflow-x: hidden;
+}
+
+/* --- HERO SLIDER --- */
+.hero-slider {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+    background-color: #eee; /* Fallback color */
+}
+
+.slider-track {
+    display: flex;
+    width: 400%; /* 100% for each of the 4 slides */
+    height: 100%;
+    animation: slideAnimation 15s infinite; /* 3 unique slides * 5s = 15s */
+}
+
+.slide {
+    width: 25%; /* Each slide takes up 1/4 of the track */
+    height: 100%;
+    position: relative;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-text {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 3rem 5rem;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.hero-text h1 { font-size: 2.2rem; font-weight: 500; }
+.hero-text p { font-size: 1rem; font-weight: 300; }
+
+@keyframes slideAnimation {
+    /* Hold on slide 1 */
+    0% { transform: translateX(0%); }
+    26.67% { transform: translateX(0%); }
+
+    /* Transition to slide 2 (takes ~1s) */
+    33.33% { transform: translateX(-25%); }
+
+    /* Hold on slide 2 */
+    60% { transform: translateX(-25%); }
+
+    /* Transition to slide 3 (takes ~1s) */
+    66.66% { transform: translateX(-50%); }
+
+    /* Hold on slide 3 */
+    93.33% { transform: translateX(-50%); }
+
+    /* Transition to duplicate slide 1 to complete the loop (takes ~1s) */
+    100% { transform: translateX(-75%); }
+}
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 768px) {
+    .hero-text {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 2rem;
+    }
+    .hero-text h1 { font-size: 1.8rem; }
+}

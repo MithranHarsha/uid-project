@@ -1,0 +1,74 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f9f2;
+  padding-top: 80px;  /* same height as navbar */
+}
+
+
+/* Navbar container */
+.navbar {
+  position: fixed;         /* Sticks navbar to top */
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: rgba(255, 255, 255, 0.8);  /* semi-transparent white */
+  backdrop-filter: blur(6px);            /* adds glassy blur effect */
+  z-index: 1000;                         /* keeps navbar above content */
+}
+
+/* Logo area */
+.logo {
+  display: flex;
+  align-items: center;
+  font-weight: bold;
+  font-size: 40px;
+  color: #222;
+}
+.logo span {
+  margin-left: 8px;
+  margin-right: 8px;
+  color: #a8642a; /* brownish-orange */
+  font-size: 30px;
+}
+
+/* Menu */
+.menu {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.menu li a {
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+  transition: color 0.3s;
+  font-size: 20px;
+}
+.menu li a:hover,
+.menu li a.active {
+  color: #ff6600; /* orange hover/active */
+  border-bottom: 2px solid #ff6600;
+  padding-bottom: 2px;
+}
+
+/* Social icons */
+.social {
+  display: flex;
+  gap: 15px;
+}
+.social a {
+  text-decoration: none;
+  color: #666;
+  font-size: 30px;
+  transition: color 0.3s;
+}
+.social a:hover {
+  color: #ff6600;
+}

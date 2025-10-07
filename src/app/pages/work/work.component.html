@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Projects - MTA Architect</title>
+    <link rel="stylesheet" href="work.component.css">
+</head>
+<body>
+
+    <header class="page-header">
+        <h1>Our Signature Projects</h1>
+        <p>A showcase of our commitment to design excellence, innovation, and creating lasting value through architecture.</p>
+    </header>
+
+    <main>
+        <!-- Project One: Serene Gardens -->
+        <section class="project-section">
+            <div class="project-details">
+                <h2 class="project-title">Serene Gardens & Villa</h2>
+                <p class="project-location">Chennai, Tamil Nadu</p>
+                <p class="project-description">An exploration of tranquility, this project seamlessly integrates a modern residential villa with its lush, natural landscape. The design prioritizes open spaces, natural light, and a fluid connection between indoor and outdoor living, creating a private sanctuary for its inhabitants.</p>
+                <a href="#" class="cta-button">View Project Details</a>
+            </div>
+            <div class="project-gallery">
+                <div class="image-slider-container">
+                    <div class="slider-track">
+                        <div class="slide"><img src="villaexterior.png" alt="Main exterior view of the Serene Gardens Villa"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Two: The Golden Hour Bar -->
+        <section class="project-section reverse">
+            <div class="project-details">
+                <h2 class="project-title">The Golden Hour Bar</h2>
+                <p class="project-location">Bengaluru, Karnataka</p>
+                <p class="project-description">This hospitality project was designed to capture the warmth and elegance of a perfect evening. Utilizing rich wood textures, ambient lighting, and bespoke furniture, we crafted an immersive and sophisticated atmosphere that has become a premier destination for city nightlife.</p>
+                <a href="#" class="cta-button">View Project Details</a>
+            </div>
+            <div class="project-gallery">
+                 <div class="image-slider-container">
+                    <div class="slider-track">
+                        <div class="slide"><img src="goldenbar.png" alt="Main view of The Golden Hour Bar"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Three: Office 44 -->
+        <section class="project-section">
+            <div class="project-details">
+                <h2 class="project-title">Office 44 Workspace</h2>
+                <p class="project-location">Hyderabad, Telangana</p>
+                <p class="project-description">A corporate interior project focused on fostering collaboration and creativity. The design features an open-plan layout with industrial elements, balanced by green installations and flexible workstations. The result is a dynamic and inspiring environment tailored for a modern workforce.</p>
+                <a href="#" class="cta-button">View Project Details</a>
+            </div>
+             <div class="project-gallery">
+                 <div class="image-slider-container">
+                    <div class="slider-track">
+                        <div class="slide"><img src="office21.png" alt="Main view of the Office 44 workspace"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sliders = document.querySelectorAll('.image-slider-container');
+
+            sliders.forEach(slider => {
+                const track = slider.querySelector('.slider-track');
+                const slides = Array.from(track.children);
+                const nextButton = slider.querySelector('.next-btn');
+                const prevButton = slider.querySelector('.prev-btn');
+                const slideWidth = slides[0].getBoundingClientRect().width;
+
+                let currentIndex = 0;
+
+                const updateSlidePosition = () => {
+                    track.style.transform = 'translateX(-' + slideWidth * currentIndex + 'px)';
+                };
+
+                nextButton.addEventListener('click', () => {
+                    currentIndex++;
+                    if (currentIndex >= slides.length) {
+                        currentIndex = 0; // Loop to the first slide
+                    }
+                    updateSlidePosition();
+                });
+
+                prevButton.addEventListener('click', () => {
+                    currentIndex--;
+                    if (currentIndex < 0) {
+                        currentIndex = slides.length - 1; // Loop to the last slide
+                    }
+                    updateSlidePosition();
+                });
+
+                // Adjust on window resize
+                window.addEventListener('resize', () => {
+                    const newSlideWidth = slides[0].getBoundingClientRect().width;
+                    track.style.transform = 'translateX(-' + newSlideWidth * currentIndex + 'px)';
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
+

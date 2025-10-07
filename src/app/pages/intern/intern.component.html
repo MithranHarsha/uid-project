@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Architecture Internship Application</title>
+  <link rel="stylesheet" href="intern.component.css">
+</head>
+<body>
+  <div class="form-wrapper">
+    <h1>Architecture Internship Application</h1>
+    <p class="subtitle">Please complete the application form carefully. Fields marked * are required.</p>
+    
+    <form action="#" method="post">
+
+      <!-- Personal shi -->
+      <div class="form-section">
+        <h2>Personal Information</h2>
+        <label for="name">Full Name *</label>
+        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+        <label for="dob">Date of Birth *</label>
+        <input type="date" id="dob" name="dob" required>
+
+        <label for="email">Email Address *</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+        <label for="phone">Phone Number *</label>
+        <input type="tel" id="phone" name="phone" placeholder="+91 9876543210" required>
+
+        <label for="linkedin">LinkedIn Profile</label>
+        <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/...">
+
+        <label for="address">Full Address *</label>
+        <textarea id="address" name="address" placeholder="Enter your address" required></textarea>
+      </div>
+
+      <!-- Education shi -->
+      <div class="form-section">
+        <h2>Education & Skills</h2>
+        <label for="education">Educational Qualification *</label>
+        <input type="text" id="education" name="education" placeholder="Your degree / qualification" required>
+
+        <label for="software">Software Skills *</label>
+        <textarea id="software" name="software" placeholder="AutoCAD, Revit, SketchUp, Photoshop..." required></textarea>
+
+        <label for="skills">Other Relevant Skills</label>
+        <textarea id="skills" name="skills" placeholder="Teamwork, design thinking, project management..."></textarea>
+      </div>
+
+      <!-- Experience shi -->
+      <div class="form-section">
+        <h2>Experience</h2>
+        <label for="experience">Previous Internship / Work Experience</label>
+        <textarea id="experience" name="experience" placeholder="Describe your experience (if any)"></textarea>
+
+        <label for="portfolio">Portfolio / Work Samples (Link) *</label>
+        <input type="url" id="portfolio" name="portfolio" placeholder="https://dribbble.com/username or PDF link" required>
+      </div>
+
+      <!-- Internship Preferences shi -->
+      <div class="form-section">
+        <h2>Internship Preferences</h2>
+        <label for="role">Preferred Internship Role *</label>
+        <select id="role" name="role" required>
+          <option value="">-- Select Role --</option>
+          <option value="design">Design Intern</option>
+          <option value="3d">3D Visualization Intern</option>
+          <option value="drafting">Drafting Intern</option>
+          <option value="project">Project Assistant Intern</option>
+        </select>
+
+        <label for="start-date">Available Start Date *</label>
+        <input type="date" id="start-date" name="start-date" required>
+
+        <label for="duration">Preferred Duration *</label>
+        <select id="duration" name="duration" required>
+          <option value="">-- Select Duration --</option>
+          <option value="1-month">1 Month</option>
+          <option value="2-months">2 Months</option>
+          <option value="3-months">3 Months</option>
+          <option value="6-months">6 Months</option>
+        </select>
+      </div>
+
+      <!-- Motivation shi-->
+      <div class="form-section">
+        <h2>Motivation & References</h2>
+        <label for="motivation">Why do you want to intern with us? *</label>
+        <textarea id="motivation" name="motivation" placeholder="Write a short motivation statement" required></textarea>
+
+        <label for="references">References (Optional)</label>
+        <textarea id="references" name="references" placeholder="Name, designation, contact"></textarea>
+      </div>
+
+      <!-- Submit bottom-->
+      <button type="submit" class="btn">Submit Application</button>
+    </form>
+  </div>
+</body>
+</html>
